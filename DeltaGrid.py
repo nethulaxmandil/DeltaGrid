@@ -37,7 +37,7 @@ if "error" in (race_info, driver_info, cons_info):
 # Find the next race
 next_race = None
 for race in race_info:
-    if race["race_dt"] + timedelta(hours=2) > datetime.now().astimezone():
+    if race["race_dt"] + timedelta(hours=2) > datetime(2026, 12, 1, 1, 30).astimezone():
         next_race = race
         break
 
@@ -186,51 +186,41 @@ full_constructors_panel = constructor_panel(cons_info, "FULL CONSTRUCTOR STANDIN
 
 
 
-def home():
-    console.clear()
-    header = make_header()
-    console.print(header)
-    console.print(schedule_panel)
-    console.print(drivers_panel)
-    console.print(constructors_panel)
-    navigation_panel = make_navigation_panel()
-    console.print(navigation_panel)
-
-def drivers_page():
-    console.clear()
-    header = make_header()
-    console.print(header)
-    console.print(full_drivers_panel)
-    navigation_panel = make_navigation_panel()
-    console.print(navigation_panel)
-
-def constructors_page():
-    console.clear()
-    header = make_header()
-    console.print(header)
-    console.print(full_constructors_panel)
-    navigation_panel = make_navigation_panel()
-    console.print(navigation_panel)
-
-
 def main():
     global key, pre_key
-    home()
+    
+    console.clear()
+    console.print(make_header())
+    console.print(schedule_panel)
+    console.print(drivers_panel)
+    console.print(make_navigation_panel())
 
     while True:
         key = console.input("[bold blue]> [/bold blue]").strip().lower()
+
         if key == "q":
             console.print(f"\n[bold green]Thank you for using DeltaGrid F1![/bold green]")
             break
-        elif key == "h" and pre_key != "h":
-            pre_key = key
-            home()
-        elif key == "d" and pre_key != "d":
-            pre_key = key
-            drivers_page()
-        elif key == "c" and pre_key != "c":
-            pre_key = key
-            constructors_page()
+
+        if key in ["h", "d", "c"] and key != pre_key:
+            console.clear()
+            console.print(make_header())
+
+            if key == "h" and pre_key != "h":
+                pre_key = key
+                console.print(schedule_panel)
+                console.print(drivers_panel)
+
+            elif key == "d" and pre_key != "d":
+                pre_key = key
+                console.print(full_drivers_panel)
+
+            elif key == "c" and pre_key != "c":
+                pre_key = key
+                console.print(full_constructors_panel)
+
+            console.print(make_navigation_panel())
+
         else:
             console.print("[bold red]Invalid input.[/bold red]")
 

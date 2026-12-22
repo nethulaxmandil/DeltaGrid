@@ -12,8 +12,6 @@ except:
     request_error = False
 
 
-
-
 def get_race_info():
 
     if request_error == False:
@@ -65,14 +63,12 @@ def get_race_info():
     return race_info
 
 
-
 def time_zone_con(date_str, time_str):
     utc_dt = datetime.strptime(
         f"{date_str} {time_str.rstrip('Z')}", "%Y-%m-%d %H:%M:%S"
     ).replace(tzinfo=timezone.utc)
     local_dt = utc_dt.astimezone()
     return local_dt
-
 
 
 if __name__ == "__main__":
