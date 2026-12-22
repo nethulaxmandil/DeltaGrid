@@ -1,5 +1,4 @@
 import sys
-
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -19,7 +18,7 @@ cons_info = get_cons_info()
 if "error" in (race_info, driver_info, cons_info):
     error_panel = Panel(
         Align.center(
-            f"[bold red]Error fetching data. Please check your internet connection or the API status.[/bold red]"
+            "Error fetching data. Please check your internet connection or the API status.", style="bold red"
         ),
         box=box.ROUNDED,
         border_style="bright_black",
@@ -49,7 +48,7 @@ def get_day(prompt):
 
 
 if next_race is None:
-    header_text = f"[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]"
+    header_text = "[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]"
 else:
     header_text = f"[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]  |  [green]{next_race['name']}[/green] [white]({next_race['fp1_dt'].strftime('%b %d')} - {next_race['race_dt'].strftime('%b %d')})[/white]"
 
@@ -117,7 +116,7 @@ if next_race is not None:
 
 else:
     schedule_table.add_row(
-        f"[red]No upcoming races for the {datetime.now().year} season.[/red]"
+        f"No upcoming races for the {datetime.now().year} season.", style="bold red"
     )
 
 schedule_panel = make_panel(schedule_table, "SESSION SCHEDULE")
