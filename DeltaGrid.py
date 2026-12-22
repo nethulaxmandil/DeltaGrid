@@ -4,7 +4,7 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.align import Align
 from rich import box
-from datetime import datetime
+from datetime import datetime, timedelta
 from resources.racelist import get_race_info
 from resources.driverstanding import get_driver_info
 from resources.constanding import get_cons_info
@@ -37,7 +37,7 @@ if "error" in (race_info, driver_info, cons_info):
 # Find the next race
 next_race = None
 for race in race_info:
-    if race["race_dt"] > datetime(2026, 6, 25, 5, 30).astimezone():
+    if race["race_dt"] + timedelta(hours=2) > datetime.now().astimezone():
         next_race = race
         break
 
@@ -185,6 +185,7 @@ constructors_panel = constructor_panel(cons_info[:3], "CONSTRUCTOR TOP 3")
 full_constructors_panel = constructor_panel(cons_info, "FULL CONSTRUCTOR STANDINGS")
 
 
+
 def home():
     console.clear()
     header = make_header()
@@ -211,9 +212,11 @@ def constructors_page():
     navigation_panel = make_navigation_panel()
     console.print(navigation_panel)
 
+
 def main():
     global key, pre_key
     home()
+
     while True:
         key = console.input("[bold blue]> [/bold blue]").strip().lower()
         if key == "q":
@@ -230,5 +233,8 @@ def main():
             constructors_page()
         else:
             console.print("[bold red]Invalid input.[/bold red]")
+
+
+
 if __name__ == "__main__":
     main()
