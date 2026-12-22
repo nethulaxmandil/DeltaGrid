@@ -2,7 +2,7 @@
 
 A clean, terminal-based Formula 1 dashboard built with Python and [Rich](https://github.com/Textualize/rich). DeltaGrid displays the upcoming Grand Prix weekend schedule alongside the current Top 3 Drivers and Constructors standings directly in your CLI.
 
-![DeltaGrid Dashboard Preview](images/preview_v1.png)
+![DeltaGrid Dashboard Preview](images/preview_v2.png)
 
 ## ✨ Features
 
@@ -21,6 +21,5 @@ DeltaGrid/
 │   ├── driverstanding.py   # Driver standings data fetcher
 │   └── racelist.py         # Race calendar and session schedule fetcher
 ├──images/
-│   └── preview_v1.png
 ├── requirements.txt
 └── .gitignore
