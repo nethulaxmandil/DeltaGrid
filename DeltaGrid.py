@@ -15,6 +15,9 @@ race_info = get_race_info()
 driver_info = get_driver_info()
 cons_info = get_cons_info()
 
+key = "h"
+pre_key = "h"
+
 if "error" in (race_info, driver_info, cons_info):
     error_panel = Panel(
         Align.center(
@@ -34,7 +37,7 @@ if "error" in (race_info, driver_info, cons_info):
 # Find the next race
 next_race = None
 for race in race_info:
-    if race["race_dt"] > datetime.now().astimezone():
+    if race["race_dt"] > datetime(2026, 6, 25, 5, 30).astimezone():
         next_race = race
         break
 
@@ -47,19 +50,38 @@ def get_day(prompt):
     return next_race[prompt].strftime("%d %a")
 
 
-if next_race is None:
-    header_text = "[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]"
-else:
-    header_text = f"[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]  |  [green]{next_race['name']}[/green] [white]({next_race['fp1_dt'].strftime('%b %d')} - {next_race['race_dt'].strftime('%b %d')})[/white]"
+def make_header():
+    if key == "h" and next_race is not None:
+        header_text = f"[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]  |  [green]{next_race['name']}[/green] [white]({next_race['fp1_dt'].strftime('%b %d')} - {next_race['race_dt'].strftime('%b %d')})[/white]"
+    else:
+        header_text = "[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]"
+    return Panel(
+        Align.center(
+            header_text
+        ),
+        box=box.ROUNDED,
+        border_style="bright_black",
+        width=70,
+    )
 
-header = Panel(
-    Align.center(
-        header_text
-    ),
-    box=box.ROUNDED,
-    border_style="bright_black",
-    width=70,
-)
+
+def make_navigation_panel():
+    row = ""
+    if key != "h":
+        row += "[green][H][/green] Home | "
+    if key != "d":
+        row += "[green][D][/green] Driver Standings | "
+    if key != "c":
+        row += "[green][C][/green] Constructor Standings | "
+    row += "[green][Q][/green] Quit"
+    return Panel(
+        Align.center(
+            row, style= "bold white"
+        ),
+        box=box.ROUNDED,
+        border_style="bright_black",
+        width=70,
+    )
 
 
 def make_panel(content, title):
@@ -122,47 +144,91 @@ else:
 schedule_panel = make_panel(schedule_table, "SESSION SCHEDULE")
 
 
+def driver_panel(driver_info, title):
+    drivers_table = Table(show_header=False, box=None, padding=(0, 1))
 
-drivers_table = Table(show_header=False, box=None, padding=(0, 1))
+    for driver in driver_info:
+        pos_style = "bold yellow" if driver["position"] == "1" else "bold white"
+        rest_style = "bold white" if driver["position"] == "1" else "white"
+        drivers_table.add_row(
+            f"[{pos_style}]P{driver["position"]}[/{pos_style}]",
+            f"[{rest_style}]#{int(driver["num"]):02d}[/{rest_style}]",
+            f"[{rest_style}]{driver["name"]}[/{rest_style}]",
+            "[bright_black]|[/bright_black]",
+            f"[{rest_style}]{driver["constructor"]}[/{rest_style}]",
+            "[bright_black]|[/bright_black]",
+            Align.right(f"[{rest_style}]{driver["points"]} pts[/{rest_style}]"),
+        )
 
-for driver in driver_info[:3]:
-    pos_style = "bold yellow" if driver["position"] == "1" else "bold white"
-    rest_style = "bold white" if driver["position"] == "1" else "white"
-    drivers_table.add_row(
-        f"[{pos_style}]P{driver["position"]}[/{pos_style}]",
-        f"[{rest_style}]#{int(driver["num"]):02d}[/{rest_style}]",
-        f"[{rest_style}]{driver["name"]}[/{rest_style}]",
-        "[bright_black]|[/bright_black]",
-        f"[{rest_style}]{driver["constructor"]}[/{rest_style}]",
-        "[bright_black]|[/bright_black]",
-        Align.right(f"[{rest_style}]{driver["points"]} pts[/{rest_style}]"),
-    )
+    return make_panel(drivers_table, title)
 
-drivers_panel = make_panel(drivers_table, "DRIVER TOP 3")
+drivers_panel = driver_panel(driver_info[:3], "DRIVER TOP 3")
+full_drivers_panel = driver_panel(driver_info, "FULL DRIVER STANDINGS")
 
 
-constructors_table = Table(show_header=False, box=None, padding=(0, 1))
+def constructor_panel(cons_info, title):
+    constructors_table = Table(show_header=False, box=None, padding=(0, 1))
 
-for con in cons_info[:3]:
-    pos_style = "bold yellow" if con["position"] == "1" else "bold white"
-    rest_style = "bold white" if con["position"] == "1" else "white"
-    constructors_table.add_row(
-        f"[{pos_style}]P{con["position"]}[/{pos_style}]",
-        f"[{rest_style}]{con["name"]:<10}[/{rest_style}]",
-        "[bright_black]|[/bright_black]",
-        Align.right(f"[{rest_style}]{con["points"]} pts[/{rest_style}]"),
-    )
+    for con in cons_info:
+        pos_style = "bold yellow" if con["position"] == "1" else "bold white"
+        rest_style = "bold white" if con["position"] == "1" else "white"
+        constructors_table.add_row(
+            f"[{pos_style}]P{con["position"]}[/{pos_style}]",
+            f"[{rest_style}]{con["name"]:<10}[/{rest_style}]",
+            "[bright_black]|[/bright_black]",
+            Align.right(f"[{rest_style}]{con["points"]} pts[/{rest_style}]"),
+        )
 
-constructors_panel = make_panel(constructors_table, "CONSTRUCTOR TOP 3")
+    return make_panel(constructors_table, title)
 
+constructors_panel = constructor_panel(cons_info[:3], "CONSTRUCTOR TOP 3")
+full_constructors_panel = constructor_panel(cons_info, "FULL CONSTRUCTOR STANDINGS")
 
 
 def home():
+    console.clear()
+    header = make_header()
     console.print(header)
     console.print(schedule_panel)
     console.print(drivers_panel)
     console.print(constructors_panel)
+    navigation_panel = make_navigation_panel()
+    console.print(navigation_panel)
 
+def drivers_page():
+    console.clear()
+    header = make_header()
+    console.print(header)
+    console.print(full_drivers_panel)
+    navigation_panel = make_navigation_panel()
+    console.print(navigation_panel)
 
-if __name__ == "__main__":
+def constructors_page():
+    console.clear()
+    header = make_header()
+    console.print(header)
+    console.print(full_constructors_panel)
+    navigation_panel = make_navigation_panel()
+    console.print(navigation_panel)
+
+def main():
+    global key, pre_key
     home()
+    while True:
+        key = console.input("[bold blue]> [/bold blue]").strip().lower()
+        if key == "q":
+            console.print(f"\n[bold green]Thank you for using DeltaGrid F1![/bold green]")
+            break
+        elif key == "h" and pre_key != "h":
+            pre_key = key
+            home()
+        elif key == "d" and pre_key != "d":
+            pre_key = key
+            drivers_page()
+        elif key == "c" and pre_key != "c":
+            pre_key = key
+            constructors_page()
+        else:
+            console.print("[bold red]Invalid input.[/bold red]")
+if __name__ == "__main__":
+    main()
