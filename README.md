@@ -1,25 +1,49 @@
 # 🏆 DeltaGrid F1
 
-A clean, terminal-based Formula 1 dashboard built with Python and [Rich](https://github.com/Textualize/rich). DeltaGrid displays the upcoming Grand Prix weekend schedule alongside the current Top 3 Drivers and Constructors standings directly in your CLI.
+DeltaGrid F1 is a terminal dashboard for Formula 1 fans who want the essentials without opening a browser or scrolling through apps. Launch it and you'll see which Grand Prix is coming up next, along with the full weekend schedule converted to your local time, so there's no time zone maths before lights out. It handles both regular and sprint weekends, showing the right sessions for each.
 
-![DeltaGrid Dashboard Preview](images/preview_v2.png)
+You can also keep up with the championship. The home screen highlights the top three drivers, and a single keypress brings up the full driver or constructor standings. Everything is laid out in clean, colourful panels using the Rich library, making it quick to read and easy to navigate.
 
-## ✨ Features
+## Screenshot
 
-- **Upcoming Race Weekend Schedule:** Automatically detects the next Grand Prix on the calendar and formats session dates and times cleanly.
-- **Sprint Weekend Support:** Dynamically switches between standard practice sessions (`FP1`, `FP2`, `FP3`) and Sprint formats (`FP1`, `Sprint Qualifying`, `Sprint Race`).
-- **Championship Standings:** Displays the current **Driver Top 3** (position, car number, driver name, team, and points) and **Constructor Top 3**.
-- **Styled Terminal UI:** Uses rounded panels, aligned tables, and color-coded highlights powered by `rich`.
+![DeltaGrid F1 home screen](images/preview_v2.png)
 
-## 📁 Project Structure
+## Features
 
-```text
-DeltaGrid/
-├── DeltaGrid.py            # Main entry point
+- **Next race at a glance:** the Grand Prix name and weekend dates
+- **Session schedule:** practice, qualifying and race times in your local time zone
+- **Sprint weekend support:** shows Sprint Qualifying and the Sprint Race when there is one
+- **Driver standings:** top 3 on the home screen, plus the full table
+- **Constructor standings:** top 3 on the home screen, plus the full table
+- **Clean interface:** built with [Rich](https://github.com/Textualize/rich)
+
+## Requirements
+
+- The `rich` library
+- An internet connection
+
+## Usage
+Type a letter and press Enter:
+
+| Key | Action |
+|-----|--------|
+| `H` | Home (schedule and driver/const top 3) |
+| `D` | Full driver standings |
+| `C` | Full constructor standings |
+| `Q` | Quit |
+
+## Project Structure
+
+```
+.
+├── DeltaGrid.py            # Main app
 ├── resources/
-│   ├── constanding.py      # Constructor standings data fetcher
-│   ├── driverstanding.py   # Driver standings data fetcher
-│   └── racelist.py         # Race calendar and session schedule fetcher
-├──images/
+│   ├── __init__.py
+│   ├── constanding.py      # Constructor standings data
+│   ├── driverstanding.py   # Driver standings data
+│   └── racelist.py         # Race schedule data
+├── images/
+├── README.md
 ├── requirements.txt
 └── .gitignore
+```
