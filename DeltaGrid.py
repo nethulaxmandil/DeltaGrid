@@ -193,6 +193,7 @@ def main():
     console.print(make_header())
     console.print(schedule_panel)
     console.print(drivers_panel)
+    console.print(constructors_panel)
     console.print(make_navigation_panel())
 
     while True:
@@ -210,6 +211,7 @@ def main():
                 pre_key = key
                 console.print(schedule_panel)
                 console.print(drivers_panel)
+                console.print(constructors_panel)
 
             elif key == "d" and pre_key != "d":
                 pre_key = key
