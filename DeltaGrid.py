@@ -37,7 +37,7 @@ if "error" in (race_info, driver_info, cons_info):
 # Find the next race
 next_race = None
 for race in race_info:
-    if race["race_dt"] + timedelta(hours=2) > datetime(2026, 12, 1, 1, 30).astimezone():
+    if race["race_dt"] + timedelta(hours=2) > datetime.now().astimezone():
         next_race = race
         break
 
@@ -200,7 +200,7 @@ def main():
         key = console.input("[bold blue]> [/bold blue]").strip().lower()
 
         if key == "q":
-            console.print(f"\n[bold green]Thank you for using DeltaGrid F1![/bold green]")
+            console.print(f"\n[bold green]Thanks for using DeltaGrid.[/bold green]")
             break
 
         if key in ["h", "d", "c"] and key != pre_key:
