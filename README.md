@@ -2,7 +2,7 @@
 
 DeltaGrid F1 is a terminal dashboard for Formula 1 fans who want the essentials without opening a browser or scrolling through apps. Launch it and you'll see which Grand Prix is coming up next, along with the full weekend schedule converted to your local time, so there's no time zone maths before lights out. It handles both regular and sprint weekends, showing the right sessions for each.
 
-You can also keep up with the championship. The home screen highlights the top three drivers, and a single keypress brings up the full driver or constructor standings. Everything is laid out in clean, colourful panels using the Rich library, making it quick to read and easy to navigate.
+You can also keep up with the championship. The home screen highlights the top three drivers and constructors and a single keypress brings up the full driver or constructor standings. Everything is laid out in clean, colourful panels using the Rich library, making it quick to read and easy to navigate.
 
 ## Screenshot
 
@@ -17,17 +17,32 @@ You can also keep up with the championship. The home screen highlights the top t
 - **Constructor standings:** top 3 on the home screen, plus the full table
 - **Clean interface:** built with [Rich](https://github.com/Textualize/rich)
 
-## Requirements
+## Download & Installation
 
-- The `rich` library
-- An internet connection
+> Requires an internet connection to fetch live F1 data.
+
+### Option 1: Standalone Executable (Windows)
+No Python required just download and run:
+1. Go to the [Releases](https://github.com/nethulaxmandil/DeltaGrid/releases) page.
+2. Download `DeltaGrid.exe` from the latest release.
+3. Double-click to run (best viewed in Windows Terminal or WezTerm for full emoji support).
+
+### Option 2: Run from Source
+Requires Python 3.x:
+```bash
+git clone https://github.com/nethulaxmandil/DeltaGrid.git
+cd DeltaGrid
+pip install -r requirements.txt
+python DeltaGrid.py
+```
 
 ## Usage
+
 Type a letter and press Enter:
 
 | Key | Action |
 |-----|--------|
-| `H` | Home (schedule and driver/const top 3) |
+| `H` | Home (schedule and driver/constructor top 3) |
 | `D` | Full driver standings |
 | `C` | Full constructor standings |
 | `Q` | Quit |
@@ -35,7 +50,6 @@ Type a letter and press Enter:
 ## Project Structure
 
 ```
-.
 ├── DeltaGrid.py            # Main app
 ├── resources/
 │   ├── __init__.py
