@@ -1,4 +1,6 @@
 import sys
+import os
+import subprocess
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -17,6 +19,14 @@ cons_info = get_cons_info()
 
 key = "h"
 pre_key = "h"
+
+
+def clear_screen():
+    if os.name == "nt":
+        subprocess.run("cls", shell=True)
+    else:
+        subprocess.run("clear", shell=True)
+
 
 if "error" in (race_info, driver_info, cons_info):
     error_panel = Panel(
@@ -189,7 +199,7 @@ full_constructors_panel = constructor_panel(cons_info, "FULL CONSTRUCTOR STANDIN
 def main():
     global key, pre_key
     
-    console.clear()
+    clear_screen()
     console.print(make_header())
     console.print(schedule_panel)
     console.print(drivers_panel)
@@ -204,7 +214,7 @@ def main():
             break
 
         if key in ["h", "d", "c"] and key != pre_key:
-            console.clear()
+            clear_screen()
             console.print(make_header())
 
             if key == "h" and pre_key != "h":
