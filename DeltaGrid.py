@@ -1,4 +1,5 @@
 import sys
+import time
 import os
 import subprocess
 from rich.console import Console
@@ -46,6 +47,7 @@ if error_msg:
             width=70,
         )
     )
+    time.sleep(2.5)
     sys.exit()
     
 
@@ -221,7 +223,8 @@ def main():
 
         if key == "q":
             console.print(f"\n[bold green]Thanks for using DeltaGrid.[/bold green]")
-            break
+            time.sleep(2.5)
+            sys.exit()
 
         if key in ["h", "d", "c"] and key != pre_key and no_standing_data == False:
             clear_screen()
