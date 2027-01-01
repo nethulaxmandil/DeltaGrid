@@ -10,7 +10,7 @@ from rich import box
 from datetime import datetime, timedelta
 
 console = Console()
-with console.status(f"[bold green]Fetching {datetime.now().year} F1 data, please wait[/bold green]", spinner="point"):
+with console.status(f"[bold yellow]Fetching {datetime.now().year} F1 data, please wait[/bold yellow]", spinner="point", spinner_style="yellow"):
     from resources.racelist import get_race_info
     from resources.driverstanding import get_driver_info
     from resources.constanding import get_cons_info
