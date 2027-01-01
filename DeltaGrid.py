@@ -48,8 +48,8 @@ if error_msg:
             width=70,
         )
     )
-time.sleep(2.5)
-sys.exit()
+    time.sleep(2.5)
+    sys.exit()
     
 
 # datetime(2026, 1, 25, 1, 30).astimezone()
@@ -146,12 +146,12 @@ if next_race is not None:
     )
 
 
-    for time, day, name in sessions:
+    for timee, day, name in sessions:
         session_style = (
             "bold white" if name in ("Qualifying", "Grand Prix Race") else "white"
         )
         schedule_table.add_row(
-            f"[{session_style}]{time}[/{session_style}]",
+            f"[{session_style}]{timee}[/{session_style}]",
             "[bright_black]|[/bright_black]",
             f"[{session_style}]{day}[/{session_style}]",
             "[bright_black]|[/bright_black]",
@@ -173,19 +173,16 @@ def driver_panel(driver_info, title):
         pos_style = "bold yellow" if driver["position"] == "1" else "bold white"
         rest_style = "bold white" if driver["position"] == "1" else "white"
         drivers_table.add_row(
-            f"[{pos_style}]P{driver["position"]}[/{pos_style}]",
-            f"[{rest_style}]#{int(driver["num"]):02d}[/{rest_style}]",
-            f"[{rest_style}]{driver["name"]}[/{rest_style}]",
+            f"[{pos_style}]P{driver['position']}[/{pos_style}]",
+            f"[{rest_style}]#{int(driver['num']):02d}[/{rest_style}]",
+            f"[{rest_style}]{driver['name']}[/{rest_style}]",
             "[bright_black]|[/bright_black]",
-            f"[{rest_style}]{driver["constructor"]}[/{rest_style}]",
+            f"[{rest_style}]{driver['constructor']}[/{rest_style}]",
             "[bright_black]|[/bright_black]",
-            Align.right(f"[{rest_style}]{driver["points"]} pts[/{rest_style}]"),
+            Align.right(f"[{rest_style}]{driver['points']} pts[/{rest_style}]"),
         )
 
     return make_panel(drivers_table, title)
-
-drivers_panel = driver_panel(driver_info[:3], "DRIVER TOP 3")
-full_drivers_panel = driver_panel(driver_info, "FULL DRIVER STANDINGS")
 
 
 def constructor_panel(cons_info, title):
@@ -195,16 +192,19 @@ def constructor_panel(cons_info, title):
         pos_style = "bold yellow" if con["position"] == "1" else "bold white"
         rest_style = "bold white" if con["position"] == "1" else "white"
         constructors_table.add_row(
-            f"[{pos_style}]P{con["position"]}[/{pos_style}]",
-            f"[{rest_style}]{con["name"]:<10}[/{rest_style}]",
+            f"[{pos_style}]P{con['position']}[/{pos_style}]",
+            f"[{rest_style}]{con['name']:<10}[/{rest_style}]",
             "[bright_black]|[/bright_black]",
-            Align.right(f"[{rest_style}]{con["points"]} pts[/{rest_style}]"),
+            Align.right(f"[{rest_style}]{con['points']} pts[/{rest_style}]"),
         )
 
     return make_panel(constructors_table, title)
 
-constructors_panel = constructor_panel(cons_info[:3], "CONSTRUCTOR TOP 3")
-full_constructors_panel = constructor_panel(cons_info, "FULL CONSTRUCTOR STANDINGS")
+if not no_standing_data:
+    drivers_panel = driver_panel(driver_info[:3], "DRIVER TOP 3")
+    full_drivers_panel = driver_panel(driver_info, "FULL DRIVER STANDINGS")
+    constructors_panel = constructor_panel(cons_info[:3], "CONSTRUCTOR TOP 3")
+    full_constructors_panel = constructor_panel(cons_info, "FULL CONSTRUCTOR STANDINGS")
 
 
 
@@ -245,9 +245,11 @@ def main():
                 console.print(full_constructors_panel)
 
             console.print(make_navigation_panel())
-
         else:
-            console.print("[bold red]Invalid input.[/bold red]")
+            if key == pre_key:
+                console.print("[bold red]Invalid input.[/bold red]")
+            else:
+                console.print("[bold yellow]Already there.[/bold yellow]") 
 
 
 
