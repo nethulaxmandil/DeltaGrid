@@ -7,14 +7,14 @@ current_year = datetime.now().year
 try:
     response = requests.get(f"https://api.jolpi.ca/ergast/f1/{current_year}/races/")
     race_list = response.json()["MRData"]["RaceTable"]["Races"]
-    request_error = True
-except:
     request_error = False
+except:
+    request_error = True
 
 
 def get_race_info():
 
-    if request_error == False:
+    if request_error == True:
         return "error"
     
 

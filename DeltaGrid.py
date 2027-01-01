@@ -27,19 +27,27 @@ def clear_screen():
     else:
         subprocess.run("clear", shell=True)
 
+error_msg = None
+no_standing_data = False
 
-if "error" in (race_info, driver_info, cons_info):
-    error_panel = Panel(
-        Align.center(
-            "Error fetching data. Please check your internet connection or the API status.", style="bold red"
-        ),
-        box=box.ROUNDED,
-        border_style="bright_black",
-        width=70,
+if race_info == "error":
+    error_msg = "Error fetching data. Please check your internet connection or the API status."
+elif not race_info and "error" in (driver_info, cons_info):
+    error_msg = "2027 schedule isn't available yet. The API hasn't been updated."
+elif race_info and "error" in (driver_info, cons_info):
+    no_standing_data = True
+
+if error_msg:
+    console.print(
+        Panel(
+            Align.center(error_msg, style="bold red"),
+            box=box.ROUNDED,
+            border_style="bright_black",
+            width=70,
+        )
     )
-    console.print(error_panel)
     sys.exit()
-
+    
 
 # datetime(2026, 1, 25, 1, 30).astimezone()
 # datetime(2026, 12, 25, 5, 30).astimezone()
@@ -61,7 +69,7 @@ def get_day(prompt):
 
 
 def make_header():
-    if key == "h" and next_race is not None:
+    if key == "h" and next_race is not None and no_standing_data == False:
         header_text = f"[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]  |  [green]{next_race['name']}[/green] [white]({next_race['fp1_dt'].strftime('%b %d')} - {next_race['race_dt'].strftime('%b %d')})[/white]"
     else:
         header_text = "[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]"
@@ -77,12 +85,13 @@ def make_header():
 
 def make_navigation_panel():
     row = ""
-    if key != "h":
-        row += "[green][H][/green] Home | "
-    if key != "d":
-        row += "[green][D][/green] Driver Standings | "
-    if key != "c":
-        row += "[green][C][/green] Constructor Standings | "
+    if no_standing_data == False:
+        if key != "h":
+            row += "[green][H][/green] Home | "
+        if key != "d":
+            row += "[green][D][/green] Driver Standings | "
+        if key != "c":
+            row += "[green][C][/green] Constructor Standings | "
     row += "[green][Q][/green] Quit"
     return Panel(
         Align.center(
@@ -202,8 +211,9 @@ def main():
     clear_screen()
     console.print(make_header())
     console.print(schedule_panel)
-    console.print(drivers_panel)
-    console.print(constructors_panel)
+    if no_standing_data == False:
+        console.print(drivers_panel)
+        console.print(constructors_panel)
     console.print(make_navigation_panel())
 
     while True:
@@ -213,7 +223,7 @@ def main():
             console.print(f"\n[bold green]Thanks for using DeltaGrid.[/bold green]")
             break
 
-        if key in ["h", "d", "c"] and key != pre_key:
+        if key in ["h", "d", "c"] and key != pre_key and no_standing_data == False:
             clear_screen()
             console.print(make_header())
 

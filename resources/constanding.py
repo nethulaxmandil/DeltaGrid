@@ -7,9 +7,9 @@ current_year = datetime.now().year
 try:
     response = requests.get(f"https://api.jolpi.ca/ergast/f1/{current_year}/constructorstandings/")
     constructor_standings = response.json()["MRData"]["StandingsTable"]["StandingsLists"][0]["ConstructorStandings"]
-    request_error = True
-except:
     request_error = False
+except:
+    request_error = True
 
 team_colors = {
     "Alpine F1 Team": "#00A1E8",
@@ -27,7 +27,7 @@ team_colors = {
 
 def get_cons_info():
 
-    if request_error == False:
+    if request_error == True:
         return "error"
 
     cons_info = []

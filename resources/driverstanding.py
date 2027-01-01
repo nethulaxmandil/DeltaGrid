@@ -7,14 +7,14 @@ current_year = datetime.now().year
 try:
     response = requests.get(f"https://api.jolpi.ca/ergast/f1/{current_year}/driverstandings/")
     driver_standings = response.json()["MRData"]["StandingsTable"]["StandingsLists"][0]["DriverStandings"]
-    request_error = True
-except:
     request_error = False
+except:
+    request_error = True
 
 
 def get_driver_info():
 
-    if request_error == False:
+    if request_error == True:
         return "error"
 
     driver_info = []
