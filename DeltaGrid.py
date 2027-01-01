@@ -49,6 +49,7 @@ if error_msg:
             width=70,
         )
     )
+    console.print(" Closing the program...", style="dim")
     time.sleep(2.5)
     sys.exit()
     
@@ -221,10 +222,10 @@ def main():
     console.print(make_navigation_panel())
 
     while True:
-        key = console.input("[bold blue]> [/bold blue]").strip().lower()
+        key = console.input("[bold blue] > [/bold blue]").strip().lower()
 
         if key == "q":
-            console.print(f"\n[bold green]Thanks for using DeltaGrid.[/bold green]")
+            console.print(f"\n[bold green] Thanks for using DeltaGrid.[/bold green]")
             sys.exit()
 
         if key in ["h", "d", "c"] and key != pre_key and no_standing_data == False:
@@ -248,9 +249,9 @@ def main():
             console.print(make_navigation_panel())
         else:
             if key == pre_key:
-                console.print("[bold yellow]Already there.[/bold yellow]")
+                console.print("[bold yellow] Already there.[/bold yellow]")
             else:
-                console.print("[bold red]Invalid input.[/bold red]") 
+                console.print("[bold red] Invalid input.[/bold red]") 
 
 
 
