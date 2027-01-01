@@ -10,7 +10,7 @@ from rich import box
 from datetime import datetime, timedelta
 
 console = Console()
-with console.status(f"[bold green]Fetching {datetime.now().year} F1 data[/bold green]", spinner="point"):
+with console.status(f"[bold green]Fetching {datetime.now().year} F1 data, please wait[/bold green]", spinner="point"):
     from resources.racelist import get_race_info
     from resources.driverstanding import get_driver_info
     from resources.constanding import get_cons_info
@@ -49,7 +49,7 @@ if error_msg:
             width=70,
         )
     )
-    console.print(" Closing the program...", style="dim")
+    console.print(" Closing the program...", style="dim", highlight=False)
     time.sleep(2.5)
     sys.exit()
     
