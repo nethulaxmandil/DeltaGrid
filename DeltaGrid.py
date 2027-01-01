@@ -8,11 +8,12 @@ from rich.table import Table
 from rich.align import Align
 from rich import box
 from datetime import datetime, timedelta
-from resources.racelist import get_race_info
-from resources.driverstanding import get_driver_info
-from resources.constanding import get_cons_info
 
 console = Console()
+with console.status(f"[bold green]Fetching {datetime.now().year} F1 data[/bold green]", spinner="point"):
+    from resources.racelist import get_race_info
+    from resources.driverstanding import get_driver_info
+    from resources.constanding import get_cons_info
 
 race_info = get_race_info()
 driver_info = get_driver_info()
@@ -47,8 +48,8 @@ if error_msg:
             width=70,
         )
     )
-    time.sleep(2.5)
-    sys.exit()
+time.sleep(2.5)
+sys.exit()
     
 
 # datetime(2026, 1, 25, 1, 30).astimezone()
