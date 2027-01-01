@@ -49,8 +49,8 @@ if error_msg:
             width=70,
         )
     )
-    console.print(" Closing the program...", style="dim", highlight=False)
-    time.sleep(2.5)
+    with console.status("[dim]Closing the program[/dim]", spinner="point", spinner_style="dim"):
+        time.sleep(2.5)
     sys.exit()
     
 
