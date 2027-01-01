@@ -14,10 +14,11 @@ with console.status(f"[bold green]Fetching {datetime.now().year} F1 data[/bold g
     from resources.racelist import get_race_info
     from resources.driverstanding import get_driver_info
     from resources.constanding import get_cons_info
+    race_info = get_race_info()
+    driver_info = get_driver_info()
+    cons_info = get_cons_info()
 
-race_info = get_race_info()
-driver_info = get_driver_info()
-cons_info = get_cons_info()
+
 
 key = "h"
 pre_key = "h"
@@ -247,9 +248,9 @@ def main():
             console.print(make_navigation_panel())
         else:
             if key == pre_key:
-                console.print("[bold red]Invalid input.[/bold red]")
+                console.print("[bold yellow]Already there.[/bold yellow]")
             else:
-                console.print("[bold yellow]Already there.[/bold yellow]") 
+                console.print("[bold red]Invalid input.[/bold red]") 
 
 
 
