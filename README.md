@@ -6,7 +6,7 @@ You can also keep up with the championship. The home screen highlights the top t
 
 ## Screenshot
 
-![DeltaGrid F1 home screen](images/preview_v2.png)
+![DeltaGrid F1 home screen](assets/preview_v2.png)
 
 ## Features
 
@@ -56,7 +56,7 @@ Type a letter and press Enter:
 │   ├── constanding.py      # Constructor standings data
 │   ├── driverstanding.py   # Driver standings data
 │   └── racelist.py         # Race schedule data
-├── images/
+├── assets/
 ├── README.md
 ├── requirements.txt
 └── .gitignore

@@ -3,6 +3,7 @@
 build/
 dist/
 *.spec
+*.ico
 
 __pycache__/
 *.py[cod]
