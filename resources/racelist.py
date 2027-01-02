@@ -51,9 +51,9 @@ def get_race_info():
 
         else:
 
-            race_dict["fp2_dt"] = local_time(sessions["fp2"]),
+            race_dict["fp2_dt"] = local_time(sessions["fp2"])
 
-            race_dict["fp3_dt"] = local_time(sessions["fp3"]),
+            race_dict["fp3_dt"] = local_time(sessions["fp3"])
 
             race_dict["is_sprint"] = False
 
