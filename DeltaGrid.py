@@ -35,8 +35,6 @@ no_standing_data = False
 
 if race_info == "error":
     error_msg = "Error fetching data. Please check your internet connection or the API status."
-elif not race_info and "error" in (driver_info, cons_info):
-    error_msg = "2027 schedule isn't available yet. The API hasn't been updated."
 elif race_info and "error" in (driver_info, cons_info):
     no_standing_data = True
 
@@ -60,7 +58,7 @@ if error_msg:
 # Find the next race
 next_race = None
 for race in race_info:
-    if race["race_dt"] + timedelta(hours=2) > datetime.now().astimezone():
+    if race["gp_dt"] + timedelta(hours=2) > datetime.now():
         next_race = race
         break
 
@@ -74,8 +72,8 @@ def get_day(prompt):
 
 
 def make_header():
-    if key == "h" and next_race is not None and no_standing_data == False:
-        header_text = f"[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]  |  [green]{next_race['name']}[/green] [white]({next_race['fp1_dt'].strftime('%b %d')} - {next_race['race_dt'].strftime('%b %d')})[/white]"
+    if key == "h" and next_race is not None:
+        header_text = f"[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]  |  [green]{next_race['name']}[/green] [white]({next_race['fp1_dt'].strftime('%b %d')} - {next_race['gp_dt'].strftime('%b %d')})[/white]"
     else:
         header_text = "[bold sky_blue2]🏆 DELTAGRID F1 🏆[/bold sky_blue2]"
     return Panel(
@@ -90,13 +88,12 @@ def make_header():
 
 def make_navigation_panel():
     row = ""
-    if no_standing_data == False:
-        if key != "h":
-            row += "[green][H][/green] Home | "
-        if key != "d":
-            row += "[green][D][/green] Driver Standings | "
-        if key != "c":
-            row += "[green][C][/green] Constructor Standings | "
+    if key != "h":
+        row += "[green][H][/green] Home | "
+    if key != "d":
+        row += "[green][D][/green] Driver Standings | "
+    if key != "c":
+        row += "[green][C][/green] Constructor Standings | "
     row += "[green][Q][/green] Quit"
     return Panel(
         Align.center(
@@ -143,7 +140,7 @@ if next_race is not None:
     sessions.extend(
         [
             (get_time("quali_dt"), get_day("quali_dt"), "Qualifying"),
-            (get_time("race_dt"), get_day("race_dt"), "Grand Prix Race"),
+            (get_time("gp_dt"), get_day("gp_dt"), "Grand Prix Race"),
         ]
     )
 
@@ -162,50 +159,58 @@ if next_race is not None:
 
 else:
     schedule_table.add_row(
-        f"No upcoming races for the {datetime.now().year} season.", style="bold red"
+        f"No upcoming races for the {datetime.now().year} season.", style="bold grey62"
     )
 
 schedule_panel = make_panel(schedule_table, "SESSION SCHEDULE")
 
 
 def driver_panel(driver_info, title):
+
     drivers_table = Table(show_header=False, box=None, padding=(0, 1))
 
-    for driver in driver_info:
-        pos_style = "bold yellow" if driver["position"] == "1" else "bold white"
-        rest_style = "bold white" if driver["position"] == "1" else "white"
-        drivers_table.add_row(
-            f"[{pos_style}]P{driver['position']}[/{pos_style}]",
-            f"[{rest_style}]#{int(driver['num']):02d}[/{rest_style}]",
-            f"[{rest_style}]{driver['name']}[/{rest_style}]",
-            "[bright_black]|[/bright_black]",
-            f"[{rest_style}]{driver['constructor']}[/{rest_style}]",
-            "[bright_black]|[/bright_black]",
-            Align.right(f"[{rest_style}]{driver['points']} pts[/{rest_style}]"),
-        )
+    if not no_standing_data:
+        for driver in driver_info:
+            pos_style = "bold yellow" if driver["position"] == "1" else "bold white"
+            rest_style = "bold white" if driver["position"] == "1" else "white"
+            drivers_table.add_row(
+                f"[{pos_style}]P{driver['position']}[/{pos_style}]",
+                f"[{rest_style}]#{int(driver['num']):02d}[/{rest_style}]",
+                f"[{rest_style}]{driver['name']}[/{rest_style}]",
+                "[bright_black]|[/bright_black]",
+                f"[{rest_style}]{driver['constructor']}[/{rest_style}]",
+                "[bright_black]|[/bright_black]",
+                Align.right(f"[{rest_style}]{driver['points']} pts[/{rest_style}]"),
+            )
+    else:
+        drivers_table.add_row(f"No driver standings yet for the {datetime.now().year} season.", style="bold grey62")
 
     return make_panel(drivers_table, title)
 
 
 def constructor_panel(cons_info, title):
+
     constructors_table = Table(show_header=False, box=None, padding=(0, 1))
 
-    for con in cons_info:
-        pos_style = "bold yellow" if con["position"] == "1" else "bold white"
-        rest_style = "bold white" if con["position"] == "1" else "white"
-        constructors_table.add_row(
-            f"[{pos_style}]P{con['position']}[/{pos_style}]",
-            f"[{rest_style}]{con['name']:<10}[/{rest_style}]",
-            "[bright_black]|[/bright_black]",
-            Align.right(f"[{rest_style}]{con['points']} pts[/{rest_style}]"),
-        )
+    if not no_standing_data:
+        for con in cons_info:
+            pos_style = "bold yellow" if con["position"] == "1" else "bold white"
+            rest_style = "bold white" if con["position"] == "1" else "white"
+            constructors_table.add_row(
+                f"[{pos_style}]P{con['position']}[/{pos_style}]",
+                f"[{rest_style}]{con['name']:<10}[/{rest_style}]",
+                "[bright_black]|[/bright_black]",
+                Align.right(f"[{rest_style}]{con['points']} pts[/{rest_style}]"),
+            )
+    else:
+        constructors_table.add_row(f"No constructor standings yet for the {datetime.now().year} season.", style="bold grey62")
 
     return make_panel(constructors_table, title)
 
-if not no_standing_data:
-    drivers_panel = driver_panel(driver_info[:3], "DRIVER TOP 3")
+drivers_panel = driver_panel(driver_info[:3], "DRIVER TOP 3")
+constructors_panel = constructor_panel(cons_info[:3], "CONSTRUCTOR TOP 3")
+if not no_standing_data: 
     full_drivers_panel = driver_panel(driver_info, "FULL DRIVER STANDINGS")
-    constructors_panel = constructor_panel(cons_info[:3], "CONSTRUCTOR TOP 3")
     full_constructors_panel = constructor_panel(cons_info, "FULL CONSTRUCTOR STANDINGS")
 
 
@@ -216,42 +221,47 @@ def main():
     clear_screen()
     console.print(make_header())
     console.print(schedule_panel)
-    if no_standing_data == False:
-        console.print(drivers_panel)
-        console.print(constructors_panel)
+    console.print(drivers_panel)
+    console.print(constructors_panel)
     console.print(make_navigation_panel())
 
     while True:
         key = console.input("[bold blue] > [/bold blue]").strip().lower()
 
         if key == "q":
-            console.print(f"\n[bold green] Thanks for using DeltaGrid.[/bold green]")
+            console.print("\n[bold green] Thanks for using DeltaGrid.[/bold green]")
             sys.exit()
 
-        if key in ["h", "d", "c"] and key != pre_key and no_standing_data == False:
-            clear_screen()
-            console.print(make_header())
+        if key not in ("h", "d", "c"):
+            console.print("[bold red] Invalid input.[/bold red]")
+            continue
 
-            if key == "h" and pre_key != "h":
-                pre_key = key
-                console.print(schedule_panel)
-                console.print(drivers_panel)
-                console.print(constructors_panel)
+        if key == pre_key:
+            console.print("[bold yellow] Already there.[/bold yellow]")
+            continue
 
-            elif key == "d" and pre_key != "d":
-                pre_key = key
-                console.print(full_drivers_panel)
+        if key in ("d", "c") and no_standing_data:
+            console.print("[bold yellow] No standings yet. The season hasn't started.[/bold yellow]")
+            continue
 
-            elif key == "c" and pre_key != "c":
-                pre_key = key
-                console.print(full_constructors_panel)
+        clear_screen()
+        console.print(make_header())
 
-            console.print(make_navigation_panel())
-        else:
-            if key == pre_key:
-                console.print("[bold yellow] Already there.[/bold yellow]")
-            else:
-                console.print("[bold red] Invalid input.[/bold red]") 
+        if key == "h" and pre_key != "h":
+            pre_key = key
+            console.print(schedule_panel)
+            console.print(drivers_panel)
+            console.print(constructors_panel)
+
+        elif key == "d":
+            pre_key = key
+            console.print(full_drivers_panel)
+
+        elif key == "c":
+            pre_key = key
+            console.print(full_constructors_panel)
+
+        console.print(make_navigation_panel())
 
 
 

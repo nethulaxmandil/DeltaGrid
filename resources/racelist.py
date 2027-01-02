@@ -2,17 +2,21 @@ import requests
 from datetime import datetime, timezone
 
 
-current_year = datetime.now().year
-
-try:
-    response = requests.get(f"https://api.jolpi.ca/ergast/f1/{current_year}/races/")
-    race_list = response.json()["MRData"]["RaceTable"]["Races"]
-    request_error = False
-except:
-    request_error = True
+def local_time(utc_str):
+    utc_dt = datetime.fromisoformat(utc_str.replace("Z", "+00:00"))
+    return utc_dt.astimezone().replace(tzinfo=None)
 
 
 def get_race_info():
+
+    current_year = datetime.now().year
+
+    try:
+        response = requests.get(f"https://raw.githubusercontent.com/sportstimes/f1/main/_db/f1/{current_year}.json", timeout=10)
+        race_list = response.json()["races"]
+        request_error = False
+    except:
+        request_error = True
 
     if request_error == True:
         return "error"
@@ -23,38 +27,34 @@ def get_race_info():
 
     for race in race_list:
 
+        sessions = race["sessions"]
+
         race_dict = {
 
-            "name": race["raceName"],
-            "race_dt": time_zone_con(race["date"], race["time"]),
-        
-            "quali_dt": time_zone_con(
-            race["Qualifying"]["date"], race["Qualifying"]["time"]
-            ),
+            "name": f"{race['name']} Grand Prix",
 
-            "fp1_dt": time_zone_con(
-            race["FirstPractice"]["date"], race["FirstPractice"]["time"]
-            ),
+            "gp_dt": local_time(sessions["gp"]),
+
+            "quali_dt": local_time(sessions["qualifying"]),
+
+            "fp1_dt": local_time(sessions["fp1"]),
+
         }
 
-        if "Sprint" in race:
+        if "sprint" in sessions:
 
-            race_dict["sprint_dt"] = time_zone_con(
-                race["Sprint"]["date"], race["Sprint"]["time"]
-            )
-            race_dict["sprint_quali_dt"] = time_zone_con(
-                race["SprintQualifying"]["date"], race["SprintQualifying"]["time"]
-            )
+            race_dict["sprint_dt"] = local_time(sessions["sprint"])
+                                                
+            race_dict["sprint_quali_dt"] = local_time(sessions["sprintQualifying"])
+            
             race_dict["is_sprint"] = True
 
         else:
 
-            race_dict["fp2_dt"] = time_zone_con(
-                race["SecondPractice"]["date"], race["SecondPractice"]["time"]
-            )
-            race_dict["fp3_dt"] = time_zone_con(
-                race["ThirdPractice"]["date"], race["ThirdPractice"]["time"]
-            )
+            race_dict["fp2_dt"] = local_time(sessions["fp2"]),
+
+            race_dict["fp3_dt"] = local_time(sessions["fp3"]),
+
             race_dict["is_sprint"] = False
 
 
@@ -62,13 +62,6 @@ def get_race_info():
 
     return race_info
 
-
-def time_zone_con(date_str, time_str):
-    utc_dt = datetime.strptime(
-        f"{date_str} {time_str.rstrip('Z')}", "%Y-%m-%d %H:%M:%S"
-    ).replace(tzinfo=timezone.utc)
-    local_dt = utc_dt.astimezone()
-    return local_dt
 
 
 if __name__ == "__main__":
