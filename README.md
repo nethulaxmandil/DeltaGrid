@@ -61,3 +61,7 @@ Type a letter and press Enter:
 ├── requirements.txt
 └── .gitignore
 ```
+
+## Data Sources
+- **Session Times & Calendar:** [sportstimes/f1](https://github.com/sportstimes/f1)
+- **Standings & Results:** [Jolpica F1 API](https://github.com/jolpica/jolpica-f1)
